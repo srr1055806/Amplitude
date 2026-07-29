@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analyst Assessment</title>
+
+  <!-- AMPLITUDE SDK CODE STARTS HERE -->
+  <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz"></script>
+  <script src="https://cdn.amplitude.com/libs/plugin-session-replay-browser-1.8.0-min.js.gz"></script>
+  <script>
+    window.amplitude.init('bf16080605366a7dc9fc54730401e4b3');
+  </script>
+  <!-- AMPLITUDE SDK CODE ENDS HERE -->
+
+</head>
+<body style="font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f4f4f9;">
+
+  <h1 style="color: #333;">Welcome to My Demo Landing Page</h1>
+  <p style="color: #666; font-size: 18px;">Click one of the buttons below to interact with the page.</p>
+
+  <!-- CTA Buttons -->
+  <div style="margin-top: 30px;">
+    <button id="signup-btn" style="padding: 15px 30px; font-size: 16px; margin: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Sign Up
+    </button>
+    
+    <button id="demo-btn" style="padding: 15px 30px; font-size: 16px; margin: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Request Demo
+    </button>
+  </div>
+
+  <p id="status-message" style="margin-top: 20px; font-weight: bold; color: #333;"></p>
+
+  <script>
+    // Track Button 1: Sign Up
+    document.getElementById('signup-btn').addEventListener('click', function() {
+      amplitude.track('CTA Clicked', { 'button_name': 'Sign Up' });
+      document.getElementById('status-message').innerText = 'Thank you for clicking Sign Up!';
+    });
+
+    // Track Button 2: Request Demo
+    document.getElementById('demo-btn').addEventListener('click', function() {
+      amplitude.track('CTA Clicked', { 'button_name': 'Request Demo' });
+      document.getElementById('status-message').innerText = 'Demo Request Received!';
+    });
+  </script>
+</body>
+</html>
